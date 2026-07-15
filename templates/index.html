@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Local Ollama Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <h1>Local Ollama Chatbot</h1>
+            <p>Runs locally with Python, Flask, SQLite, and Ollama.</p>
+        </header>
+
+        <main class="chat-box">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {{ message.role }}">
+                        <strong>{{ message.role|capitalize }}:</strong>
+                        <p>{{ message.content }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty">
+                    Start a conversation below.
+                </div>
+            {% endif %}
+        </main>
+
+        <form class="chat-form" action="/chat" method="POST">
+            <textarea name="message" placeholder="Type your message..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+
+        <form action="/clear" method="POST">
+            <button class="clear-button" type="submit">Clear Chat</button>
+        </form>
+    </div>
+</body>
+</html>

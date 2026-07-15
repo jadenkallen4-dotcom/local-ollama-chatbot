@@ -1,0 +1,11 @@
+services:
+  chatbot:
+    build: .
+    ports:
+      - "5001:5001"
+    environment:
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      OLLAMA_MODEL: "llama3.2"
+      DATABASE_PATH: "data/chatbot.db"
+    volumes:
+      - ./data:/app/data
